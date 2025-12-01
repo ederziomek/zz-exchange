@@ -31,12 +31,12 @@ export default function CasinoSimulator() {
     const isLinked = localStorage.getItem("zz_user_linked");
     
     if (isLinked) {
-      setIframeUrl(`${baseUrl}/deposit`);
+      setIframeUrl(`${baseUrl}/widget/deposit`);
     } else {
       // Simulate sending KYC data from casino
       const mockCpf = "123.456.789-00";
       const mockName = "João da Silva";
-      setIframeUrl(`${baseUrl}/setup?cpf=${mockCpf}&name=${encodeURIComponent(mockName)}`);
+      setIframeUrl(`${baseUrl}/widget/setup?cpf=${mockCpf}&name=${encodeURIComponent(mockName)}`);
     }
     
     setIsDepositOpen(true);

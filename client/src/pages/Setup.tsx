@@ -22,7 +22,7 @@ export default function Setup() {
     if (!phone || !cpf) return;
     // Save setup state (mock) and redirect to deposit
     localStorage.setItem("zz_user_linked", "true");
-    setLocation(`/deposit?linked=true`);
+    setLocation(`/widget/deposit?linked=true`);
   };
 
   return (
