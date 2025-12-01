@@ -7,15 +7,20 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Deposit from "./pages/Deposit";
 import Payment from "./pages/Payment";
 import Setup from "./pages/Setup";
-import CasinoSimulator from "./pages/CasinoSimulator";
+import LandingPage from "./pages/LandingPage";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={CasinoSimulator} />
-      <Route path="/setup" component={Setup} />
-      <Route path="/deposit" component={Deposit} />
-      <Route path="/payment" component={Payment} />
+      {/* Public Platform Routes */}
+      <Route path="/" component={LandingPage} />
+      
+      {/* Widget Routes (Iframe Mode) */}
+      <Route path="/widget/setup" component={Setup} />
+      <Route path="/widget/deposit" component={Deposit} />
+      <Route path="/widget/payment" component={Payment} />
+      
+      {/* Fallback */}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
