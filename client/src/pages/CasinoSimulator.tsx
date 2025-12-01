@@ -24,9 +24,9 @@ export default function CasinoSimulator() {
 
   const openDeposit = () => {
     // In real app, this would be the actual URL of the deployed exchange
-    // For mockup, we use the current origin but route to /welcome
+    // For mockup, we use the current origin but route to /deposit
     const baseUrl = window.location.origin;
-    setIframeUrl(`${baseUrl}/welcome`);
+    setIframeUrl(`${baseUrl}/deposit`);
     setIsDepositOpen(true);
   };
 

@@ -4,8 +4,6 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Welcome from "./pages/Welcome";
-import CreateWallet from "./pages/CreateWallet";
 import Deposit from "./pages/Deposit";
 import Payment from "./pages/Payment";
 import CasinoSimulator from "./pages/CasinoSimulator";
@@ -14,8 +12,6 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={CasinoSimulator} />
-      <Route path="/welcome" component={Welcome} />
-      <Route path="/create-wallet" component={CreateWallet} />
       <Route path="/deposit" component={Deposit} />
       <Route path="/payment" component={Payment} />
       <Route path="/404" component={NotFound} />
