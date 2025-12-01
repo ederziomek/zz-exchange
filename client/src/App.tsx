@@ -6,12 +6,14 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Deposit from "./pages/Deposit";
 import Payment from "./pages/Payment";
+import Setup from "./pages/Setup";
 import CasinoSimulator from "./pages/CasinoSimulator";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={CasinoSimulator} />
+      <Route path="/setup" component={Setup} />
       <Route path="/deposit" component={Deposit} />
       <Route path="/payment" component={Payment} />
       <Route path="/404" component={NotFound} />

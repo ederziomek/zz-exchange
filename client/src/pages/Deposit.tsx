@@ -2,8 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import ZZLayout from "@/components/ZZLayout";
-import { ArrowRight, QrCode, ShieldCheck, Smartphone } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, QrCode, ShieldCheck, UserCheck } from "lucide-react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 
 const PRESET_AMOUNTS = [30, 50, 100, 250, 500, 1000];
@@ -12,7 +12,16 @@ export default function Deposit() {
   const [, setLocation] = useLocation();
   const [amount, setAmount] = useState<string>("");
   const [selectedPreset, setSelectedPreset] = useState<number | null>(null);
-  const [identifier, setIdentifier] = useState(""); // Email ou Telefone
+  
+  // Check if user is linked (mock logic)
+  useEffect(() => {
+    const isLinked = localStorage.getItem("zz_user_linked");
+    if (!isLinked) {
+      // Redirect to setup if not linked (simulating first access check)
+      // In real app, this check happens on backend based on token/session
+      // For mockup, we assume "Setup" page handles the first access
+    }
+  }, []);
 
   const handlePresetClick = (value: number) => {
     setAmount(value.toString());
@@ -25,9 +34,8 @@ export default function Deposit() {
   };
 
   const handleContinue = () => {
-    if (!amount || parseFloat(amount) <= 0 || !identifier) return;
-    // Pass identifier to payment page to simulate account creation/linking
-    setLocation(`/payment?amount=${amount}&id=${encodeURIComponent(identifier)}`);
+    if (!amount || parseFloat(amount) <= 0) return;
+    setLocation(`/payment?amount=${amount}`);
   };
 
   return (
@@ -37,9 +45,20 @@ export default function Deposit() {
     >
       <div className="space-y-6">
         
+        {/* User Status (Linked) */}
+        <div className="flex items-center justify-between bg-green-50 dark:bg-green-900/20 px-4 py-2 rounded-xl border border-green-100 dark:border-green-800">
+          <div className="flex items-center gap-2">
+            <div className="bg-green-100 dark:bg-green-800 p-1.5 rounded-full">
+              <UserCheck className="w-4 h-4 text-green-600 dark:text-green-400" />
+            </div>
+            <span className="text-sm font-medium text-green-800 dark:text-green-200">Conta Vinculada</span>
+          </div>
+          <span className="text-xs text-muted-foreground">CPF: ***.456.789-**</span>
+        </div>
+
         {/* 1. Seleção de Valor (Destaque Principal) */}
         <div className="space-y-3">
-          <Label className="text-sm font-bold text-foreground">1. Quanto você quer depositar?</Label>
+          <Label className="text-sm font-bold text-foreground">Quanto você quer depositar?</Label>
           <div className="grid grid-cols-3 gap-2">
             {PRESET_AMOUNTS.map((val) => (
               <Button
@@ -71,35 +90,11 @@ export default function Deposit() {
           </div>
         </div>
 
-        {/* 2. Identificação (Criação de Conta Implícita) */}
-        <div className="space-y-3 pt-2">
-          <Label className="text-sm font-bold text-foreground">2. Sua chave de acesso</Label>
-          <div className="relative">
-            <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-              <Smartphone className="w-4 h-4 text-muted-foreground" />
-            </div>
-            <Input
-              type="text"
-              placeholder="Seu celular ou e-mail"
-              className="pl-10 h-12 text-base bg-muted/30 border-border focus:border-primary/50 transition-all"
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-            />
-          </div>
-          <p className="text-xs text-muted-foreground leading-relaxed flex gap-2 items-start">
-            <ShieldCheck className="w-3.5 h-3.5 text-green-600 shrink-0 mt-0.5" />
-            <span>
-              Usaremos este dado para criar ou acessar sua carteira segura automaticamente. 
-              Você poderá recuperar seu saldo usando este contato.
-            </span>
-          </p>
-        </div>
-
         {/* Resumo e Ação */}
-        <div className="pt-2">
+        <div className="pt-4">
           <Button 
             className="w-full h-14 text-lg font-bold shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all"
-            disabled={!amount || parseFloat(amount) <= 0 || !identifier}
+            disabled={!amount || parseFloat(amount) <= 0}
             onClick={handleContinue}
           >
             <div className="flex items-center gap-2">
@@ -109,9 +104,9 @@ export default function Deposit() {
             </div>
           </Button>
           
-          <p className="text-[10px] text-center text-muted-foreground mt-3">
-            Ao continuar, você concorda com os Termos de Uso da ZZ Exchange.
-            <br/>1 Real Digital (RD) = 1 Real (BRL).
+          <p className="text-[10px] text-center text-muted-foreground mt-3 flex items-center justify-center gap-1">
+            <ShieldCheck className="w-3 h-3" />
+            Ambiente seguro. 1 Real Digital (RD) = 1 Real (BRL).
           </p>
         </div>
 

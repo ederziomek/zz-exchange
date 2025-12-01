@@ -24,9 +24,21 @@ export default function CasinoSimulator() {
 
   const openDeposit = () => {
     // In real app, this would be the actual URL of the deployed exchange
-    // For mockup, we use the current origin but route to /deposit
+    // For mockup, we use the current origin but route to /deposit or /setup based on mock state
     const baseUrl = window.location.origin;
-    setIframeUrl(`${baseUrl}/deposit`);
+    
+    // Simulate check if user is already linked (in real app, this is backend logic)
+    const isLinked = localStorage.getItem("zz_user_linked");
+    
+    if (isLinked) {
+      setIframeUrl(`${baseUrl}/deposit`);
+    } else {
+      // Simulate sending KYC data from casino
+      const mockCpf = "123.456.789-00";
+      const mockName = "João da Silva";
+      setIframeUrl(`${baseUrl}/setup?cpf=${mockCpf}&name=${encodeURIComponent(mockName)}`);
+    }
+    
     setIsDepositOpen(true);
   };
 
