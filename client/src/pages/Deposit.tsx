@@ -35,7 +35,7 @@ export default function Deposit() {
 
   const handleContinue = () => {
     if (!amount || parseFloat(amount) <= 0) return;
-    setLocation(`/widget/payment?amount=${amount}`);
+    setLocation(`/payment?amount=${amount}`);
   };
 
   return (
